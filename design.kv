@@ -43,90 +43,61 @@
 				on_press: root.sign_up()
 
 <LoginSuccessScreen>:
-	canvas.before:
-		Color:
-			rgba: 0.08, 0.12, 0.20, 1
-		Rectangle:
-			pos: self.pos
-			size: self.size
-	FloatLayout:
-		# ImageButton:
-		# 	source:'files/logout_hover.png' if self.hovered else 'files/logout_nothover.png'
-		# 	size_hint:0.35,0.35
-		# 	on_press: root.logout()
-		# Label:
-		# 	text:"How do you feel?"
-		# TextInput:
-		# 	id:feeling
-		# 	hint_text:"Happy,sad,unloved etc."
-		# Button:
-		# 	text:"Enlighten me"
-		# 	on_press:root.display_quote(root.ids.feeling.text)
-		# ScrollView:
-		# 	Label:
-		# 	    id:quote
-		# 		text:""
-		# 		text_size:self.width,None
-		# 		size_hint_y:None
-		# 		height:self.texture_size[1]
-		BoxLayout:
-			orientation: "vertical"
-			size_hint: 0.82, 0.72
-			pos_hint: {"center_x": 0.5, "center_y": 0.55}
-			padding: 28, 26
-			spacing: 14
-			canvas.before:
-				Color:
-					rgba: 0.13, 0.20, 0.33, 0.95
-				RoundedRectangle:
-					pos: self.pos
-					size: self.size
-					radius: [22, 22, 22, 22]
-			Label:
-				id: result_title
-				text: "RESULTADO FINAL DE LA VOTACION"
-				font_size: "24sp"
-				bold: True
-				color: 0.95, 0.98, 1, 1
-				halign: "center"
-				text_size: self.width, None
-			Widget:
-				size_hint_y: None
-				height: 1
-				canvas:
-					Color:
-						rgba: 0.34, 0.62, 0.90, 0.9
-					Rectangle:
-						pos: self.x, self.y
-						size: self.width, 1
-			Label:
-				id: result_winner
-				text: "Opcion ganadora: Sin definir"
-				font_size: "20sp"
-				bold: True
-				color: 0.98, 0.86, 0.28, 1
-				halign: "center"
-				valign: "middle"
-				text_size: self.width, None
-			Label:
-				id: result_votes
-				text: "Votos de la opcion ganadora: 0"
-				font_size: "18sp"
-				color: 0.88, 0.93, 1, 1
-				halign: "center"
-				text_size: self.width, None
-			Label:
-				id: result_total
-				text: "Total de votos registrados: 0"
-				font_size: "18sp"
-				color: 0.88, 0.93, 1, 1
-				halign: "center"
-				text_size: self.width, None
+	GridLayout:
+		padding:30,30
+		spacing:30,30
+		cols: 1
 		ImageButton:
 			source:'files/logout_hover.png' if self.hovered else 'files/logout_nothover.png'
-			size_hint:0.17,0.17
-			pos_hint: {"right": 0.98, "top": 0.97}
+			size_hint:0.35,0.35
 			on_press: root.logout()
+		Label:
+			text:"How do you feel?"
+		TextInput:
+			id:feeling
+			hint_text:"Happy,sad,unloved etc."
+		Button:
+			text:"Enlighten me"
+			on_press:root.display_quote(root.ids.feeling.text)
+		ScrollView:
+			Label:
+			    id:quote
+				text:""
+				text_size:self.width,None
+				size_hint_y:None
+				height:self.texture_size[1]
+	    BoxLayout:
+			orientation: "vertical"
+			size_hint_y: 5
+
+			Label:
+				id: resultado
+				text: "Encuesta de reunión"
+				font_size: 18
+
+			GridLayout:
+				cols: 2
+
+				Button:
+					text: "Lunes 10am"
+					on_press: root.enviar_disponibilidad("Lunes", "10:00")
+
+				Button:
+					text: "Lunes 3pm"
+					on_press: root.enviar_disponibilidad("Lunes", "15:00")
+
+				Button:
+					text: "Martes 10am"
+					on_press: root.enviar_disponibilidad("Martes", "10:00")
+
+				Button:
+					text: "Martes 3pm"
+					on_press: root.enviar_disponibilidad("Martes", "15:00")
+
+			Button:
+				text: "Ver opción mayoría"
+				on_press: root.ver_mayoria()
+			
 				
 <SignupScreen>:
 	GridLayout:
